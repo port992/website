@@ -1,9 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   imports: [],
   selector: 'app-logo',
   styleUrl: './logo.scss',
-  templateUrl: './logo.html',
+  templateUrl: './logo.html'
 })
-export class Logo {}
+export class Logo {
+  variant = input<'symbol' | 'horizontal'>('horizontal');
+}

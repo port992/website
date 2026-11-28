@@ -1,0 +1,46 @@
+// port992 design tokens
+// Consumed globally via `@use './tokens';` in src/styles.scss.
+// Values here are the single source of truth for colour + type.
+
+:root {
+  color-scheme: dark;
+
+  // === Palette ===
+  --color-obsidian: #0b0b0d; // page background
+  --color-charcoal: #151518; // elevated surfaces
+  --color-white: #f5f5f5; // primary text
+  --color-violet: #8b5cf6; // accent / interactive
+  --color-debian-red: #d70a53; // brand detail ONLY (logo dot, emphasis)
+
+  // === Neutrals (contrast-checked against obsidian) ===
+  // 7.2:1 — safe for body/secondary text
+  --color-text-muted: #9c9ca6;
+  // Decorative divider only (not a text or control boundary)
+  --color-border: #26262c;
+
+  // === Typography ===
+  --font-family-base: 'Manrope', system-ui, sans-serif;
+  --font-family-mono: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo,
+    Consolas, 'Liberation Mono', monospace;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+
+  --line-height-sm: 1.4;
+  --line-height-base: 1.5;
+  --line-height-lg: 1.6;
+
+  --letter-spacing-tagline: 0.05em;
+}
