@@ -1,1 +1,8 @@
-<p>logo works!</p>
+@switch (variant()) {
+  @case ('symbol') {
+    <img src="/images/logo-small.webp" alt="port992" />
+  }
+  @default {
+    <img src="/images/logo-full.webp" alt="port992" />
+  }
+}
