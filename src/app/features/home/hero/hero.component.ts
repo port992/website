@@ -1,10 +1,22 @@
 import { Component } from '@angular/core';
-import { Logo } from '../../../shared/ui/logo/logo';
+import { Typewriter } from '../../../shared/ui/typewriter/typewriter.directive';
 
 @Component({
-  imports: [Logo],
+  imports: [Typewriter],
   selector: 'app-hero',
   styleUrl: './hero.scss',
   templateUrl: './hero.html',
 })
-export class Hero {}
+export class Hero {
+  protected readonly flags = [
+    '--security',
+    '--performance',
+    '--simplicity',
+    '--open-source',
+    '--domain-driven',
+    '--serverless',
+    '--cross-platform',
+    '--systems',
+    '--test-driven'
+  ];
+}

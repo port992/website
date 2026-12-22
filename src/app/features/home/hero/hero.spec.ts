@@ -17,21 +17,21 @@ describe('Hero', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('renders the wordmark, tagline, subcopy and accent line', () => {
+  it('renders the tagline, subcopy and terminal prompt', () => {
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelector('.hero__wordmark')?.tagName).toBe('APP-LOGO');
     expect(el.querySelector('.hero__copy')?.textContent).toContain(
       'INDEPENDENT ENGINEERING STUDIO',
     );
-    expect(el.querySelector('h1')?.textContent).toBe(
-      'Software, web, Linux and infrastructure services.',
-    );
+    expect(el.querySelector('h1')?.textContent).toBe('Security driven');
     expect(el.querySelector('.hero__subcopy')?.textContent).toContain(
-      'Digital solutions built with care for security, performance and maintainability.',
+      'built with security, performance and maintainability',
     );
-    expect(el.querySelector('.hero__accent')?.textContent).toContain(
-      'engineering --made-simple',
-    );
+    expect(el.querySelector('.hero__terminal-command')).toBeTruthy();
+  });
+
+  it('renders the $ prompt symbol', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.hero__terminal-dollar')?.textContent).toBe('$');
   });
 
   it('renders three pillars and two CTAs', () => {

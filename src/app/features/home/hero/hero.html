@@ -1,24 +1,45 @@
 <section class="hero" aria-labelledby="hero-tagline">
   <div class="hero__inner">
-    <app-logo class="hero__wordmark" variant="horizontal" />
+    <div class="hero__content">
+      <p class="hero__copy">
+        INDEPENDENT ENGINEERING STUDIO
+      </p>
 
-    <p class="hero__copy">
-      INDEPENDENT ENGINEERING STUDIO
-    </p>
+      <h1 class="hero__tagline" id="hero-tagline">Security driven</h1>
 
-    <h1 class="hero__tagline" id="hero-tagline">Software, web, Linux and infrastructure services.</h1>
+      <p class="hero__subcopy">
+        Digital solutions built with security, performance and maintainability in mind.
+      </p>
 
-    <p class="hero__subcopy">
-      Digital solutions built with care for security, performance and maintainability.
-    </p>
+      <div class="hero__terminal">
+        <div class="hero__terminal-window">
+          <p class="hero__terminal-line">
+            <span class="hero__terminal-prompt"><span class="hero__terminal-dollar">$</span></span>
+            <span class="hero__terminal-command" appTypewriter [words]="flags" prefix="engineer "></span><span class="hero__terminal-cursor" aria-hidden="true"></span>
+          </p>
+        </div>
+      </div>
 
-    <p class="hero__accent">
-      <code class="hero__accent-prompt">@port992:~$ engineering --made-simple</code><span class="hero__accent-cursor" aria-hidden="true"></span>
-    </p>
+      <div class="hero__ctas">
+        <a class="hero__cta hero__cta--primary" href="#services">Explore our work</a>
+        <a class="hero__cta hero__cta--secondary" href="https://github.com/port992" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
 
-    <div class="hero__ctas">
-      <a class="hero__cta hero__cta--primary" href="#">Explore our work</a>
-      <a class="hero__cta hero__cta--secondary" href="https://github.com/port992" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <div class="hero__visual">
+      <div class="hero__door" aria-hidden="true">
+        <span class="hero__door-overlay"></span>
+        <span class="hero__door-glow"></span>
+        <span class="hero__door-outline"></span>
+        <span class="hero__door-ground-wash"></span>
+        <svg class="hero__door-ground-lines" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="0" x2="200" y2="0" stroke="#c7aaff" stroke-opacity="0.45" stroke-width="1" />
+          <path d="M70,100 L100,0 L130,100" fill="none" stroke="#c7aaff" stroke-opacity="0.5" stroke-width="1" />
+        </svg>
+        <span class="hero__door-panel">
+          <span class="hero__door-handle"></span>
+        </span>
+      </div>
     </div>
   </div>
 
@@ -28,7 +49,15 @@
         <polyline points="8 6 3 12 8 18"></polyline>
         <polyline points="16 6 21 12 16 18"></polyline>
       </svg>
-      <span>Software &amp; Web</span>
+      <span>Development</span>
+    </li>
+    <li class="hero__pillar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <span>Security</span>
     </li>
     <li class="hero__pillar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -37,18 +66,7 @@
         <circle cx="7" cy="7.5" r="0.75" fill="currentColor" stroke="none"></circle>
         <circle cx="7" cy="16.5" r="0.75" fill="currentColor" stroke="none"></circle>
       </svg>
-      <span>Infrastructure &amp; Linux</span>
-    </li>
-    <li class="hero__pillar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-        <line x1="4" y1="7" x2="20" y2="7"></line>
-        <line x1="4" y1="12" x2="20" y2="12"></line>
-        <line x1="4" y1="17" x2="20" y2="17"></line>
-        <circle cx="10" cy="7" r="2"></circle>
-        <circle cx="15" cy="12" r="2"></circle>
-        <circle cx="8" cy="17" r="2"></circle>
-      </svg>
-      <span>Systems &amp; Support</span>
+      <span>Operations</span>
     </li>
   </ul>
 </section>
