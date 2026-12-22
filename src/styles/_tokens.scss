@@ -10,6 +10,7 @@
   --color-charcoal: #151518; // elevated surfaces
   --color-white: #f5f5f5; // primary text
   --color-violet: #8b5cf6; // accent / interactive
+  --color-violet-light: #c7aaff; // decorative accent (terminal/door scrollbar)
   --color-debian-red: #d70a53; // brand detail ONLY (logo dot, emphasis)
 
   // === Neutrals (contrast-checked against obsidian) ===
@@ -43,4 +44,8 @@
   --line-height-lg: 1.6;
 
   --letter-spacing-tagline: 0.05em;
+
+  // === Header / navigation ===
+  --color-text-secondary: #c3c3ca;    // nav link gray
+  --font-size-header-nav: 0.8125rem;  // 13px nav labels
 }
