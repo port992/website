@@ -1,0 +1,223 @@
+@use '../../../../styles/breakpoints' as *;
+
+.services {
+  padding: clamp(4rem, 6vw, 9rem) clamp(1.25rem, 5vw, 4rem);
+  color: var(--color-white);
+  background: var(--color-obsidian);
+}
+
+.services__inner {
+  max-width: 77rem;
+  margin-inline: auto;
+}
+
+.services__label {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-violet);
+}
+
+.services__heading {
+  margin: 1rem 0 0;
+  max-width: 44rem;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+/* Flip-card shell: supplies the 3D perspective for the rotating inner. */
+.services__card {
+  perspective: 1200px;
+}
+
+.services__card-inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease-in-out;
+}
+
+.services__card--flipped .services__card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Both faces stack in one grid cell, so the card auto-sizes to the taller face. */
+.services__card-face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  padding: 2.25rem;
+  background: var(--color-charcoal);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.services__card-face--back {
+  transform: rotateY(180deg);
+  background: var(--color-violet-deep);
+  border-color: var(--color-violet-deep);
+  color: var(--color-white);
+  /* Theme the icon-button for the violet surface (custom props pierce encapsulation). */
+  --flip-icon-color: var(--color-white);
+  --flip-icon-border: rgba(255, 255, 255, 0.4);
+  --flip-icon-hover-border: rgba(255, 255, 255, 0.85);
+  --flip-icon-hover-color: var(--color-white);
+  --flip-badge-bg: var(--color-white);
+  --flip-badge-color: var(--color-violet-deep);
+}
+
+.services__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.services__number {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.services__card-face--back .services__number {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.services__card-title {
+  margin: 2.5rem 0 0;
+  font-size: clamp(1.5rem, 2.5vw, 1.6875rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+}
+
+.services__card-face--back .services__card-title {
+  color: var(--color-white);
+}
+
+.services__card-desc {
+  margin: 1.25rem 0 0;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-lg);
+  color: var(--color-text-muted);
+}
+
+.services__card-back-label {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.services__list {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services__list-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding-block: 0.625rem;
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.services__list-item::before {
+  content: '';
+  flex-shrink: 0;
+  width: 0.25rem;
+  height: 0.25rem;
+  background: var(--color-violet);
+}
+
+/* Back-face list: white text + translucent dividers on the deep-violet surface. */
+.services__card-face--back .services__list-item {
+  color: var(--color-white);
+  border-top-color: rgba(255, 255, 255, 0.25);
+}
+
+.services__card-face--back .services__list-item::before {
+  background: var(--color-white);
+}
+
+.services__principles {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.services__principles-label {
+  margin: 0;
+  flex-shrink: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.services__principles-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services__principle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.services__principle::before {
+  content: '';
+  flex-shrink: 0;
+  width: 0.35rem;
+  height: 0.35rem;
+  background: var(--color-violet);
+  border-radius: 50%;
+}
+
+@media (max-width: $breakpoint-md) {
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services__principles {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services__card-inner {
+    transition: none;
+  }
+}

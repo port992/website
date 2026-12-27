@@ -1,0 +1,6 @@
+:host {
+  display: block;            // custom elements are inline by default — must be block for max-width/margin to work
+  max-width: 1232px;         // same content width as the header
+  margin-inline: auto;       // centered
+  border-top: 1px solid var(--color-border);
+}

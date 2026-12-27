@@ -1,0 +1,8 @@
+// port992 breakpoints
+// Single source of truth for responsive breakpoints.
+// Consumed via `@use '../../../../styles/breakpoints' as *;` in component SCSS.
+// Sass variables only — no CSS output.
+
+$breakpoint-sm: 40rem; // 640px  — header hamburger
+$breakpoint-md: 56rem; // 896px  — hero stack / reorder
+$breakpoint-lg: 80rem; // 1280px — reserved for future sections

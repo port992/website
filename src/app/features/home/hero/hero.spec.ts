@@ -34,9 +34,8 @@ describe('Hero', () => {
     expect(el.querySelector('.hero__terminal-dollar')?.textContent).toBe('$');
   });
 
-  it('renders three pillars and two CTAs', () => {
+  it('renders two CTAs', () => {
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelectorAll('.hero__pillar').length).toBe(3);
     expect(el.querySelectorAll('.hero__cta').length).toBe(2);
   });
 });

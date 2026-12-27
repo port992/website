@@ -1,0 +1,84 @@
+:host {
+  display: inline-flex;
+}
+
+.icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--flip-icon-border, var(--color-border));
+  border-radius: 0.5rem;
+  color: var(--flip-icon-color, var(--color-violet));
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible {
+  border-color: var(--flip-icon-hover-border, var(--color-violet));
+  color: var(--flip-icon-hover-color, var(--color-violet-light));
+}
+
+/* Stack pillar + arrows in one cell so they can cross-fade. */
+.icon-btn__stack {
+  display: grid;
+  place-items: center;
+}
+
+.icon-btn__stack > svg {
+  grid-area: 1 / 1;
+  width: 1.5rem;
+  height: 1.5rem;
+  transition: opacity 0.2s ease;
+}
+
+.icon-btn__pillar {
+  opacity: 1;
+}
+
+.icon-btn__arrows {
+  opacity: 0;
+}
+
+.icon-btn:hover .icon-btn__pillar,
+.icon-btn:focus-visible .icon-btn__pillar {
+  opacity: 0;
+}
+
+.icon-btn:hover .icon-btn__arrows,
+.icon-btn:focus-visible .icon-btn__arrows {
+  opacity: 1;
+}
+
+/* Always-visible arrows badge (touch discoverability); fades on hover/focus. */
+.icon-btn__badge {
+  position: absolute;
+  bottom: -0.3rem;
+  right: -0.3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  background: var(--flip-badge-bg, var(--color-violet));
+  border-radius: 50%;
+  color: var(--flip-badge-color, var(--color-white));
+  transition: opacity 0.2s ease;
+}
+
+.icon-btn__badge svg {
+  width: 0.65rem;
+  height: 0.65rem;
+}
+
+.icon-btn:hover .icon-btn__badge,
+.icon-btn:focus-visible .icon-btn__badge {
+  opacity: 0;
+}

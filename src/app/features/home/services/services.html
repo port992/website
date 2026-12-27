@@ -1,0 +1,76 @@
+<section class="services" id="services" aria-labelledby="services-heading">
+  <div class="services__inner">
+    <p class="services__label">02 / Services</p>
+    <h2 class="services__heading" id="services-heading">What we build and support.</h2>
+
+    <div class="services__grid">
+      @for (service of services; track service.title) {
+        <article
+          class="services__card"
+          [class.services__card--flipped]="isFlipped(service.number)"
+        >
+          <div class="services__card-inner">
+            <!-- FRONT: what we do -->
+            <div
+              class="services__card-face services__card-face--front"
+              [attr.aria-hidden]="isFlipped(service.number)"
+            >
+              <div class="services__card-top">
+                <span class="services__number">{{ service.number }}</span>
+                <app-service-icon-button
+                  [icon]="service.icon"
+                  [flipped]="isFlipped(service.number)"
+                  [label]="service.title"
+                  (toggled)="toggleFlip(service.number)"
+                />
+              </div>
+
+              <h3 class="services__card-title">{{ service.title }}</h3>
+              <p class="services__card-desc">{{ service.description }}</p>
+
+              <ul class="services__list">
+                @for (item of service.items; track item) {
+                  <li class="services__list-item">{{ item }}</li>
+                }
+              </ul>
+            </div>
+
+            <!-- BACK: technologies we use -->
+            <div
+              class="services__card-face services__card-face--back"
+              [attr.aria-hidden]="!isFlipped(service.number)"
+            >
+              <div class="services__card-top">
+                <span class="services__number">{{ service.number }}</span>
+                <app-service-icon-button
+                  [icon]="service.icon"
+                  [flipped]="isFlipped(service.number)"
+                  [label]="service.title"
+                  (toggled)="toggleFlip(service.number)"
+                />
+              </div>
+
+              <h3 class="services__card-title">{{ service.title }}</h3>
+              <p class="services__card-back-label">Technologies we use</p>
+
+              <ul class="services__list">
+                @for (tech of service.technologies; track tech) {
+                  <li class="services__list-item">{{ tech }}</li>
+                }
+              </ul>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="services__principles">
+      <p class="services__principles-label">Built around</p>
+      <ul class="services__principles-list">
+        @for (principle of principles; track principle) {
+          <li class="services__principle">{{ principle }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
