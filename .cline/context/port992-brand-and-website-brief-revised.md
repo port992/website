@@ -7,7 +7,7 @@
 ## 1. Project overview
 
 **Brand name:** `port992`\
-**Initial landing-page domain:** `port992.eu.org`\
+**Landing-page domain:** `port992.net`\
 **GitHub organization:** `github.com/port992` (intended organization
 URL; verify availability and ownership before deployment)\
 **Business direction:** A small technology and software-engineering
@@ -445,32 +445,25 @@ catalogue or extensive client portfolio.
 Keep navigation compact. GitHub can be a visible external link rather
 than a complicated section.
 
-## 8. Initial domain and infrastructure
+## 8. Domain and infrastructure
 
-**Initial domain:** `port992.eu.org`, obtained through EU.org.
+**Domain:** `port992.net`.
 
-This is intended as the initial landing-page domain while the
-organization is being established. It is a free subdomain and is
-suitable for getting started, but it should not be represented as
-equivalent to owning a commercial registered domain.
+The organization has moved from the initial free `port992.eu.org`
+subdomain to the owned commercial domain `port992.net`.
 
 Potential infrastructure choices discussed:
 
--   **DNS:** Cloudflare DNS, provided the EU.org delegation and domain
-    configuration permit it.
+-   **DNS / registrar:** Porkbun.
 -   **Static hosting:** Cloudflare Pages is a suitable candidate for a
     static landing page.
 -   **Source control:** GitHub organization `port992`.
 -   **Website repository:** `port992/website` (suggested).
 -   **Documentation:** a separate documentation site or repository when
     the component packages mature.
--   **Email:** a professional address such as `hello@port992.eu.org`,
+-   **Email:** a professional address such as `hello@port992.net`,
     only after selecting and configuring an email provider and verifying
     DNS support.
-
-If port992 becomes an established business, consider acquiring a
-commercial `.pt` or `.com` domain. Do not delay the initial website
-solely because the commercial domain has not yet been acquired.
 
 ## 9. Implementation guidance for the coding agent
 
@@ -543,7 +536,7 @@ support, while building reusable Angular and Blazor WebAssembly
 component libraries distributed through npm and NuGet. Its technology
 interests include .NET/C#, Angular, Blazor, WebAssembly, Linux, Debian,
 Bash, PowerShell, AWS, Kubernetes, Docker, and NGINX. The initial
-website at `port992.eu.org` should be a fast, accessible, responsive
+website at `port992.net` should be a fast, accessible, responsive
 landing page that communicates the brand clearly, showcases real work
 and packages as they become available, and provides a straightforward
 contact route. The brand should emphasize reliability, maintainability,

@@ -3,9 +3,27 @@
     <app-logo variant="horizontal" />
   </a>
 
-  <nav class="header__nav" aria-label="Primary">
-    <a class="header__link" href="#services">Services</a>
-    <a class="header__link" href="#contact">Contact</a>
+  <button
+    class="header__toggle"
+    type="button"
+    [attr.aria-expanded]="menuOpen()"
+    aria-controls="primary-nav"
+    aria-label="Toggle navigation"
+    (click)="toggleMenu()"
+  >
+    <span class="header__toggle-bar" aria-hidden="true"></span>
+    <span class="header__toggle-bar" aria-hidden="true"></span>
+    <span class="header__toggle-bar" aria-hidden="true"></span>
+  </button>
+
+  <nav
+    class="header__nav"
+    id="primary-nav"
+    aria-label="Primary"
+    [class.header__nav--open]="menuOpen()"
+  >
+    <a class="header__link" href="#services" (click)="closeMenu()">Services</a>
+    <a class="header__link" href="#contact" (click)="closeMenu()">Contact</a>
     <a
       class="header__cta"
       href="https://github.com/port992"
