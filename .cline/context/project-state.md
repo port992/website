@@ -230,6 +230,9 @@ The owner is **learning Angular** while building. The agreed dynamic:
     to 1rem (bring content up), and tightened text gaps (copy margin-bottom
     2rem→1rem, tagline margin-bottom 1rem→0.5rem). Owner to verify buttons fully
     visible at the bottom.
+34. **Door-glow consistency**: removed the mobile `.hero__door-glow` override that
+    thinned the glow to 0.67rem, so the glow is now 1rem on both mobile and desktop
+    (owner choice). door-outline left as-is (same 1px CSS on both).
 
 ## 4. Current state snapshot (2026-12-27)
 

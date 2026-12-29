@@ -267,11 +267,11 @@
   }
 
   .hero__cta--primary {
-    flex: 2 1 0; /* "Explore our work" — 2/3 of the row */
+    flex: 3 1 0; /* "Explore our work" — 3/4 of the row */
   }
 
   .hero__cta--secondary {
-    flex: 1 1 0; /* "GitHub" — 1/3 of the row */
+    flex: 1 1 0; /* "GitHub" — 1/4 of the row */
   }
 
   /* Full-width terminal (spans the same width as the text). */
@@ -294,13 +294,6 @@
   /* Proportional door (looks like a door, not a gate), ×0.67 size, centered. */
   .hero__door {
     max-width: clamp(8rem, 30vw, 14.75rem);
-  }
-
-  .hero__door-glow {
-    width: 0.67rem;
-    box-shadow:
-      0 0 0.5rem rgba(199, 170, 255, 0.9),
-      0 0 1.34rem rgba(199, 170, 255, 0.45);
   }
 
   .hero__door-handle {
