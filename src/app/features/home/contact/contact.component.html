@@ -10,20 +10,128 @@
       Share what you are working on, where it is stuck, or what you would like to improve.
     </p>
 
-    <div class="contact__field" [class.contact__field--has-value]="charCount() > 0">
-      <textarea
-        class="contact__input"
-        placeholder="hello@port992.net"
-        rows="1"
-        [attr.maxlength]="maxChars"
-        (input)="onInput($event)"
-        aria-label="Your message"
-      ></textarea>
-      <button class="contact__send" type="button" aria-label="Send message" (click)="onSubmit()">
-        <span class="contact__send-icon" aria-hidden="true">→</span>
-      </button>
-    </div>
-    <p class="contact__counter" aria-live="polite">{{ charCount() }} / {{ maxChars }}</p>
+    <a class="contact__address" href="mailto:hello@port992.net">hello@port992.net</a>
+
+    <form class="contact__form" (submit)="onNext($event)">
+      <p class="contact__progress">Step {{ stepNumber() }} of 4</p>
+      <progress
+        class="contact__progress-track"
+        [value]="stepNumber()"
+        max="4"
+        aria-hidden="true"
+      ></progress>
+
+      <h3 class="contact__step-heading" id="contact-step-heading" tabindex="-1" #stepHeading>
+        {{ stepTitles[step()] }}
+      </h3>
+
+      @switch (step()) {
+        @case ('category') {
+          <fieldset class="contact__categories" aria-labelledby="contact-step-heading">
+            @for (option of categories; track option) {
+              <label
+                class="contact__option"
+                [class.contact__option--selected]="category() === option"
+              >
+                <input
+                  type="radio"
+                  name="contact-category"
+                  [value]="option"
+                  [checked]="category() === option"
+                  (change)="category.set(option)"
+                />
+                <span>{{ option }}</span>
+              </label>
+            }
+          </fieldset>
+        }
+
+        @case ('message') {
+          <label class="contact__field-label" for="contact-message">Your message</label>
+          <div class="contact__field" [class.contact__field--has-value]="charCount() > 0">
+            <textarea
+              class="contact__input contact__input--message"
+              id="contact-message"
+              placeholder="Share what you have in mind..."
+              rows="3"
+              [attr.maxlength]="maxChars"
+              [value]="message()"
+              (input)="onMessageInput($event)"
+              aria-describedby="contact-message-counter"
+              required
+            ></textarea>
+          </div>
+          <p class="contact__counter" id="contact-message-counter">
+            {{ charCount() }} / {{ maxChars }}
+          </p>
+        }
+
+        @case ('email') {
+          <label class="contact__field-label" for="contact-email">Your email address</label>
+          <div class="contact__field">
+            <input
+              class="contact__input contact__input--email"
+              id="contact-email"
+              type="email"
+              name="email"
+              autocomplete="email"
+              maxlength="254"
+              placeholder="you@example.com"
+              [value]="email()"
+              (input)="onEmailInput($event)"
+              (blur)="emailTouched.set(true)"
+              [attr.aria-invalid]="emailTouched() && !validEmail() ? 'true' : null"
+              aria-describedby="contact-email-help"
+              required
+            />
+          </div>
+          <p class="contact__help" id="contact-email-help">
+            @if (emailTouched() && !validEmail()) {
+              Enter a valid email address (for example, you@example.com).
+            } @else {
+              We'll use this address to reply to your enquiry.
+            }
+          </p>
+        }
+
+        @case ('review') {
+          <dl class="contact__review">
+            <div>
+              <dt>Subject</dt>
+              <dd>{{ category() }}</dd>
+            </div>
+            <div>
+              <dt>Message</dt>
+              <dd class="contact__review-message">{{ message().trim() }}</dd>
+            </div>
+            <div>
+              <dt>Reply email</dt>
+              <dd>{{ email().trim() }}</dd>
+            </div>
+          </dl>
+          <p class="contact__help">
+            Online submission is not enabled yet. Open your email app to send this prepared enquiry.
+            Nothing has been sent.
+          </p>
+        }
+      }
+
+      <div class="contact__actions">
+        @if (step() !== 'category') {
+          <button class="contact__back" type="button" (click)="onBack()">← Back</button>
+        }
+        @if (step() === 'review') {
+          <a class="contact__send" [href]="draftLink()">
+            Open email app <span class="contact__send-icon" aria-hidden="true">→</span>
+          </a>
+        } @else {
+          <button class="contact__send" type="submit" [disabled]="!canContinue()">
+            {{ step() === 'email' ? 'Review' : 'Continue' }}
+            <span class="contact__send-icon" aria-hidden="true">→</span>
+          </button>
+        }
+      </div>
+    </form>
   </div>
 
   <div class="contact__arcs" aria-hidden="true"></div>

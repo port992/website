@@ -5,7 +5,7 @@
 > decisions, and learning progress* so any fresh session can pick up the
 > project cold. Update it at the end of any session that changes state.
 
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 
 ---
 
@@ -36,7 +36,7 @@ The owner is **learning Angular** while building. The agreed dynamic:
 | M1 — App shell + header/footer | Emblem, nav, anchors | ✅ Header + footer done |
 | M2 — Hero section | wordmark hero, tagline, monospace accent, dark visual, pillar strip | 🟡 Largely built (two-column, CSS "Pandora door", typewriter pill); Security padlock + final polish pending |
 | M3 — Services section | 3 cards data-driven w/ `@for` | ✅ Done |
-| M4 — Packages & contact | Contact section ✅ (design built); packages ⬜ | 🟡 Contact done, packages pending |
+| M4 — Packages & contact | Guided contact UX built; automated sending and packages pending | 🟡 In progress |
 | M5 — Polish & ship | SEO/OG meta, a11y, budgets, lighthouse, mobile, latin-only font subsets | ⬜ |
 
 ### Concepts already taught (don't re-teach; build on them)
@@ -243,7 +243,16 @@ The owner is **learning Angular** while building. The agreed dynamic:
     owner-provided `.cline/images/contact section.png` (Figma API still
     rate-limited). 26/26 tests pass.
 
-## 4. Current state snapshot (2026-12-30)
+36. **Guided contact flow (PR #8)**: owner requested a direct implementation on
+    their existing branch. Preserved the contact heading, violet focus, decorative
+    arcs and 1,000-character limit; category → message → email → review. Angular
+    signals hold answers across steps, with native controls, validation and focus
+    management. The final step opens a prefilled email in the visitor’s mail app;
+    no email is sent by the site yet. EmailJS notification and acknowledgement
+    integration remains pending until abuse controls are designed. 31 tests pass;
+    production build succeeds without a contact CSS budget warning.
+
+## 4. Current state snapshot (2026-12-31)
 
 - Angular app in repo root; PRs merged (scaffold, CI, favicons, logo, hero).
 - **Header (M1)**: `shared/ui/header/` — horizontal wordmark, nav (Services,
@@ -270,8 +279,9 @@ The owner is **learning Angular** while building. The agreed dynamic:
   signal, 3D rotateY, reduced-motion swap, aria-expanded/aria-hidden. Plus
   "Built around" strip; `id="services"`.
 - **Contact (M4)**: `features/home/contact/` — label + heading + subcopy +
-  interactive message box (placeholder `hello@port992.net`, focus→violet underline,
-  1000-char counter, visual "→" submit). `id="contact"`; EmailJS/SMTP later.
+  four-step enquiry flow (category, message, email, review), native controls,
+  1000-character counter and prefilled mailto fallback to `hello@port992.net`.
+  `id="contact"`; automated EmailJS sending is not wired yet.
 - **Typewriter**: `shared/ui/typewriter/typewriter.directive.ts` + spec.
 - **Tokens**: added `--color-violet-light`, `--color-violet-deep` (flip-card back),
   `--color-text-secondary`, `--font-size-header-nav` (header nav 13px).
@@ -294,8 +304,8 @@ The owner is **learning Angular** while building. The agreed dynamic:
    door size, card stacking + flip). Door reverted to proportional; terminal
    overflow fixed (box-sizing). ⚠️ hero.scss now 4.25kB (>4kB) — bump
    `anyComponentStyle` maximumWarning to ~6-8kB.
-3. M4 packages — contact section design is built (`#contact` anchor now live);
-   next: packages section, and wire EmailJS/SMTP for the contact form.
+3. M4 — review guided contact UX in PR #8, then plan abuse controls and wire
+   EmailJS notification/acknowledgement; packages section still pending.
 4. M5: latin-only font subsets, SEO/OG meta, a11y audit, budgets, lighthouse.
 
 ## 6. Maintenance convention

@@ -1,5 +1,3 @@
-@use '../../../../styles/breakpoints' as *;
-
 .contact {
   position: relative;
   overflow: hidden; /* contain the decorative arcs */
@@ -16,9 +14,6 @@
 }
 
 .contact__label {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
   margin: 0;
   font-family: var(--font-family-mono);
   font-size: var(--font-size-xs);
@@ -44,95 +39,198 @@
   color: var(--color-text-muted);
 }
 
-/* Message box: textarea + send arrow, with a bottom underline that turns violet on focus. */
-.contact__field {
+/* Keep the original email CTA visible without using it as a message placeholder. */
+.contact__address {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: var(--color-white);
+  font-size: clamp(1.25rem, 4vw, 2.5rem);
+  text-underline-offset: 0.3em;
+  overflow-wrap: anywhere;
+}
+
+.contact__form {
+  max-width: 44rem;
+  margin-top: clamp(2rem, 5vw, 3rem);
+}
+
+.contact__progress,
+.contact__field-label,
+.contact__review dt,
+.contact__counter {
+  color: var(--color-text-muted);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+}
+
+.contact__progress {
+  margin: 0;
+}
+
+.contact__progress-track {
+  display: block;
+  width: 100%;
+  height: 0.375rem;
+  margin-top: 0.5rem;
+  accent-color: var(--color-violet);
+}
+
+.contact__step-heading {
+  margin: 1.5rem 0 1rem;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  line-height: var(--line-height-sm);
+}
+
+.contact__categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+  border: none;
+  padding: 0;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.contact__option {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-top: clamp(2rem, 5vw, 3rem);
-  border-bottom: 1px solid var(--color-border);
-  transition: border-color 0.15s ease;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-text-muted);
+  border-radius: 0.5rem;
+  background: var(--color-charcoal);
+  cursor: pointer;
+}
+
+.contact__option input {
+  margin: 0;
+  accent-color: var(--color-violet);
+}
+
+.contact__option--selected {
+  border-color: var(--color-violet-light);
+}
+
+/* Retain the original understated violet focus and expanding textarea. */
+.contact__field {
+  margin-top: 0.5rem;
+  border-bottom: 1px solid var(--color-text-muted);
 }
 
 .contact__field:focus-within {
-  border-bottom-color: var(--color-violet); /* outline "stands out" on focus */
+  border-bottom-color: var(--color-violet-light);
 }
 
 .contact__input {
   box-sizing: border-box;
-  flex: 1;
-  min-width: 0;
-  min-height: 4.5rem;
+  display: block;
+  width: 100%;
+  min-height: 3rem;
   padding: 0.5rem 0;
   background: transparent;
   border: none;
   outline: none;
-  resize: vertical;
   color: var(--color-white);
   caret-color: var(--color-violet);
-  font-family: var(--font-family-base);
-  font-size: clamp(1.5rem, 4vw, 2.5rem); /* large, like the design's email */
-  line-height: 1.3;
-  transition:
-    min-height 0.3s ease,
-    font-size 0.3s ease;
+  font: inherit;
+  font-size: clamp(1rem, 3vw, 1.25rem);
 }
 
-.contact__field--has-value .contact__input {
+.contact__input--message {
+  min-height: 6rem;
+  resize: vertical;
+  transition: min-height 0.3s ease;
+}
+
+.contact__field--has-value .contact__input--message {
   min-height: 10rem;
-  font-size: var(--font-size-base);
 }
 
-/* Fully prominent placeholder — looks like the design's large white email. */
 .contact__input::placeholder {
-  color: var(--color-white);
-  opacity: 1;
-}
-
-.contact__send {
-  flex-shrink: 0;
-  padding: 0.5rem;
-  background: none;
-  border: none;
-  color: var(--color-white);
-  font-size: 2rem;
-  line-height: 1;
-  cursor: pointer;
-  transition:
-    color 0.15s ease,
-    transform 0.15s ease;
-}
-
-.contact__send:hover {
-  color: var(--color-violet-light);
-  transform: translateX(0.25rem);
-}
-
-.contact__send-icon {
-  display: inline-block;
-  transform: rotate(90deg);
-  transition: transform 0.3s ease;
-}
-
-.contact__field--has-value .contact__send-icon {
-  transform: rotate(0deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .contact__field,
-  .contact__input,
-  .contact__send,
-  .contact__send-icon {
-    transition: none;
-  }
+  color: var(--color-text-muted);
 }
 
 .contact__counter {
   margin: 0.5rem 0 0;
   text-align: right;
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-xs);
+}
+
+.contact__help {
   color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+}
+
+.contact__review {
+  margin: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.contact__review > div {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact__review dd {
+  margin: 0.3rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.contact__review-message {
+  white-space: pre-wrap;
+}
+
+.contact__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.contact__send,
+.contact__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  border: none;
+  background: none;
+  color: var(--color-white);
+  padding: 0.5rem 0.25rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.contact__send {
+  margin-inline-start: auto;
+  color: var(--color-violet-light);
+}
+
+.contact__send-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.contact__send:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+:is(a, button, h3):focus-visible,
+.contact__option:focus-within {
+  outline: 2px solid var(--color-violet-light);
+  outline-offset: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__input--message {
+    transition: none;
+  }
 }
 
 /* Decorative concentric arcs, bottom-right (subtle). */
