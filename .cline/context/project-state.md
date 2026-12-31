@@ -5,7 +5,7 @@
 > decisions, and learning progress* so any fresh session can pick up the
 > project cold. Update it at the end of any session that changes state.
 
-Last updated: 2026-12-27
+Last updated: 2026-12-30
 
 ---
 
@@ -36,7 +36,7 @@ The owner is **learning Angular** while building. The agreed dynamic:
 | M1 — App shell + header/footer | Emblem, nav, anchors | ✅ Header + footer done |
 | M2 — Hero section | wordmark hero, tagline, monospace accent, dark visual, pillar strip | 🟡 Largely built (two-column, CSS "Pandora door", typewriter pill); Security padlock + final polish pending |
 | M3 — Services section | 3 cards data-driven w/ `@for` | ✅ Done |
-| M4 — Packages & contact | Honest "in development" packages, contact CTA | ⬜ |
+| M4 — Packages & contact | Contact section ✅ (design built); packages ⬜ | 🟡 Contact done, packages pending |
 | M5 — Polish & ship | SEO/OG meta, a11y, budgets, lighthouse, mobile, latin-only font subsets | ⬜ |
 
 ### Concepts already taught (don't re-teach; build on them)
@@ -233,8 +233,17 @@ The owner is **learning Angular** while building. The agreed dynamic:
 34. **Door-glow consistency**: removed the mobile `.hero__door-glow` override that
     thinned the glow to 0.67rem, so the glow is now 1rem on both mobile and desktop
     (owner choice). door-outline left as-is (same 1px CSS on both).
+35. **Contact section (M4) built**: added `features/home/contact/` — label "03 /
+    Start a conversation", heading "Have a project or a technical problem to
+    solve?", subcopy, and an interactive message box (textarea) with placeholder
+    `hello@port992.net` (fully prominent, per owner), bottom underline that turns
+    violet on focus, `maxlength=1000` + live char counter, and a visual "→" submit
+    button (EmailJS/SMTP wired later). Decorative arcs bottom-right. Wired into
+    `home.html` after services with `id="contact"`. Design sourced from
+    owner-provided `.cline/images/contact section.png` (Figma API still
+    rate-limited). 26/26 tests pass.
 
-## 4. Current state snapshot (2026-12-27)
+## 4. Current state snapshot (2026-12-30)
 
 - Angular app in repo root; PRs merged (scaffold, CI, favicons, logo, hero).
 - **Header (M1)**: `shared/ui/header/` — horizontal wordmark, nav (Services,
@@ -260,6 +269,9 @@ The owner is **learning Angular** while building. The agreed dynamic:
   always-visible arrows badge + hover cross-fade to arrows). Per-card `flipped`
   signal, 3D rotateY, reduced-motion swap, aria-expanded/aria-hidden. Plus
   "Built around" strip; `id="services"`.
+- **Contact (M4)**: `features/home/contact/` — label + heading + subcopy +
+  interactive message box (placeholder `hello@port992.net`, focus→violet underline,
+  1000-char counter, visual "→" submit). `id="contact"`; EmailJS/SMTP later.
 - **Typewriter**: `shared/ui/typewriter/typewriter.directive.ts` + spec.
 - **Tokens**: added `--color-violet-light`, `--color-violet-deep` (flip-card back),
   `--color-text-secondary`, `--font-size-header-nav` (header nav 13px).
@@ -282,8 +294,8 @@ The owner is **learning Angular** while building. The agreed dynamic:
    door size, card stacking + flip). Door reverted to proportional; terminal
    overflow fixed (box-sizing). ⚠️ hero.scss now 4.25kB (>4kB) — bump
    `anyComponentStyle` maximumWarning to ~6-8kB.
-3. M4 packages & contact — next major section; anchors `#services` (now live)
-   / `#contact` land here.
+3. M4 packages — contact section design is built (`#contact` anchor now live);
+   next: packages section, and wire EmailJS/SMTP for the contact form.
 4. M5: latin-only font subsets, SEO/OG meta, a11y audit, budgets, lighthouse.
 
 ## 6. Maintenance convention

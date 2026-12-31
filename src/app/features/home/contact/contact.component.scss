@@ -1,0 +1,156 @@
+@use '../../../../styles/breakpoints' as *;
+
+.contact {
+  position: relative;
+  overflow: hidden; /* contain the decorative arcs */
+  padding: clamp(4rem, 6vw, 9rem) clamp(1.25rem, 5vw, 4rem);
+  color: var(--color-white);
+  background: var(--color-obsidian);
+}
+
+.contact__inner {
+  position: relative;
+  z-index: 1; /* sit above the decorative arcs */
+  max-width: 77rem;
+  margin-inline: auto;
+}
+
+.contact__label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-violet);
+}
+
+.contact__heading {
+  margin: 1rem 0 0;
+  max-width: 44rem;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.contact__subcopy {
+  margin: 1.5rem 0 0;
+  max-width: 44rem;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: var(--line-height-base);
+  color: var(--color-text-muted);
+}
+
+/* Message box: textarea + send arrow, with a bottom underline that turns violet on focus. */
+.contact__field {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: clamp(2rem, 5vw, 3rem);
+  border-bottom: 1px solid var(--color-border);
+  transition: border-color 0.15s ease;
+}
+
+.contact__field:focus-within {
+  border-bottom-color: var(--color-violet); /* outline "stands out" on focus */
+}
+
+.contact__input {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  min-height: 4.5rem;
+  padding: 0.5rem 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: vertical;
+  color: var(--color-white);
+  caret-color: var(--color-violet);
+  font-family: var(--font-family-base);
+  font-size: clamp(1.5rem, 4vw, 2.5rem); /* large, like the design's email */
+  line-height: 1.3;
+  transition:
+    min-height 0.3s ease,
+    font-size 0.3s ease;
+}
+
+.contact__field--has-value .contact__input {
+  min-height: 10rem;
+  font-size: var(--font-size-base);
+}
+
+/* Fully prominent placeholder — looks like the design's large white email. */
+.contact__input::placeholder {
+  color: var(--color-white);
+  opacity: 1;
+}
+
+.contact__send {
+  flex-shrink: 0;
+  padding: 0.5rem;
+  background: none;
+  border: none;
+  color: var(--color-white);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.contact__send:hover {
+  color: var(--color-violet-light);
+  transform: translateX(0.25rem);
+}
+
+.contact__send-icon {
+  display: inline-block;
+  transform: rotate(90deg);
+  transition: transform 0.3s ease;
+}
+
+.contact__field--has-value .contact__send-icon {
+  transform: rotate(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__field,
+  .contact__input,
+  .contact__send,
+  .contact__send-icon {
+    transition: none;
+  }
+}
+
+.contact__counter {
+  margin: 0.5rem 0 0;
+  text-align: right;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* Decorative concentric arcs, bottom-right (subtle). */
+.contact__arcs {
+  position: absolute;
+  bottom: -22rem;
+  right: -12rem;
+  width: 44rem;
+  height: 44rem;
+  border: 1px solid rgba(139, 92, 246, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.contact__arcs::before {
+  content: '';
+  position: absolute;
+  inset: -5rem;
+  border: 1px solid rgba(139, 92, 246, 0.08);
+  border-radius: 50%;
+}

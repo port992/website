@@ -1,0 +1,30 @@
+<section class="contact" id="contact" aria-labelledby="contact-heading">
+  <div class="contact__inner">
+    <p class="contact__label">03 / Start a conversation</p>
+
+    <h2 class="contact__heading" id="contact-heading">
+      Have a project or a technical problem to solve?
+    </h2>
+
+    <p class="contact__subcopy">
+      Share what you are working on, where it is stuck, or what you would like to improve.
+    </p>
+
+    <div class="contact__field" [class.contact__field--has-value]="charCount() > 0">
+      <textarea
+        class="contact__input"
+        placeholder="hello@port992.net"
+        rows="1"
+        [attr.maxlength]="maxChars"
+        (input)="onInput($event)"
+        aria-label="Your message"
+      ></textarea>
+      <button class="contact__send" type="button" aria-label="Send message" (click)="onSubmit()">
+        <span class="contact__send-icon" aria-hidden="true">→</span>
+      </button>
+    </div>
+    <p class="contact__counter" aria-live="polite">{{ charCount() }} / {{ maxChars }}</p>
+  </div>
+
+  <div class="contact__arcs" aria-hidden="true"></div>
+</section>
