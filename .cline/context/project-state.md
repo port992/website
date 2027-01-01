@@ -252,6 +252,12 @@ The owner is **learning Angular** while building. The agreed dynamic:
     integration remains pending until abuse controls are designed. 31 tests pass;
     production build succeeds without a contact CSS budget warning.
 
+37. **Floating Telegram contact**: standalone `shared/ui/telegram-contact/`
+    component at app-shell level; fixed circular blue button (owner preference), hover/focus label,
+    mobile safe-area spacing and reduced-motion support. Accepts an HTTPS `t.me`
+    link; the owner confirmed the public destination `https://t.me/port992_net`.
+    No SDK, bot credentials or contact-API dependency.
+
 ## 4. Current state snapshot (2026-12-31)
 
 - Angular app in repo root; PRs merged (scaffold, CI, favicons, logo, hero).
